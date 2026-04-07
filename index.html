@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.active { display: flex; }
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg,#ff4d6d,#ff9a9e);
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.fade {
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+.card {
+  margin: 10px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<script>
+for(let i=0;i<80;i++){
+  let star=document.createElement('div');
+  star.className='star';
+  star.style.top=Math.random()*100+'vh';
+  star.style.left=Math.random()*100+'vw';
+  document.body.appendChild(star);
+}
+</script>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+  <h1 class="fade">Hey ❤️</h1>
+  <p class="fade">I made something just for you...</p>
+  <button onclick="next(2)">Click Me ✨</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+  <h1>Do you know? 💭</h1>
+  <p>You are the best thing that ever happened to me 💖</p>
+  <button onclick="next(3)">Next ➡️</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+  <h1>Our Moments 📸</h1>
+  <p>The day we met changed everything ❤️</p>
+  <p>Every moment with you feels magical ✨</p>
+  <button onclick="next(4)">Next ➡️</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="p4">
+  <h1>Why I Love You 💌</h1>
+  <div class="card" onclick="toggle(this)">
+    Your Smile 😊
+    <p class="hidden">It makes everything better 💖</p>
+  </div>
+  <div class="card" onclick="toggle(this)">
+    Your Heart 💕
+    <p class="hidden">Pure and beautiful ✨</p>
+  </div>
+  <button onclick="next(5)">Next ➡️</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="p5">
+  <h1>Wait... 🎁</h1>
+  <p>I have something to say...</p>
+  <button onclick="next(6)">Reveal ❤️</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="p6">
+  <h1>Happy Birthday ❤️</h1>
+  <p>You mean everything to me 💖</p>
+  <h2 style="margin-top:20px">I Love You 💫</h2>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function toggle(el){
+  el.querySelector('p').classList.toggle('hidden');
+}
+</script>
+
+</body>
+</html>
